@@ -1,0 +1,34 @@
+{
+  "BOMBA-01": {
+    "id_equipo": "BOMBA-01",
+    "nombre": "Bomba de enfriamiento principal",
+    "ubicacion": "Casa de máquinas - Nivel 1",
+    "tipo": "Bomba centrífuga",
+    "datasheet_url": "https://drive.google.com/",
+    "otros_info": "Instalada en 2019. Requiere lubricación mensual.",
+    "bom": [
+      { "item": "Sello mecánico", "descripcion": "Sello mecánico doble, carburo de silicio", "cantidad": 1, "unidad": "pza" },
+      { "item": "Rodamiento 6205", "descripcion": "Rodamiento rígido de bolas", "cantidad": 2, "unidad": "pza" },
+      { "item": "Empaque de brida", "descripcion": "Empaque grafitado 4in", "cantidad": 1, "unidad": "pza" }
+    ],
+    "historial": [
+      { "fecha": "2026-03-12", "tipo": "Mantenimiento preventivo", "descripcion": "Cambio de sello mecánico", "material_utilizado": "Sello mecánico", "tecnico": "J. Ramírez" },
+      { "fecha": "2025-11-02", "tipo": "Reparación", "descripcion": "Vibración anormal, se balanceó rotor", "material_utilizado": "N/A", "tecnico": "A. Gómez" }
+    ]
+  },
+  "VALV-14": {
+    "id_equipo": "VALV-14",
+    "nombre": "Válvula mariposa entrada turbina 2",
+    "ubicacion": "Galería de aducción - Turbina 2",
+    "tipo": "Válvula mariposa",
+    "datasheet_url": "https://drive.google.com/",
+    "otros_info": "Actuador neumático, revisar presión de aire mensualmente.",
+    "bom": [
+      { "item": "Empaque de vástago", "descripcion": "Empaque grafitado para vástago", "cantidad": 1, "unidad": "pza" },
+      { "item": "Solenoide", "descripcion": "Electroválvula 24V para actuador", "cantidad": 1, "unidad": "pza" }
+    ],
+    "historial": [
+      { "fecha": "2026-01-20", "tipo": "Mantenimiento preventivo", "descripcion": "Inspección de fugas y ajuste de actuador", "material_utilizado": "N/A", "tecnico": "M. Torres" }
+    ]
+  }
+}

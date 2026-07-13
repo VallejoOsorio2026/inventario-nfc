@@ -1,0 +1,3 @@
+id_equipo,nombre,ubicacion,tipo,datasheet_url,otros_info
+BOMBA-01,Bomba de enfriamiento principal,Casa de máquinas - Nivel 1,Bomba centrífuga,https://drive.google.com/,Instalada en 2019. Requiere lubricación mensual.
+VALV-14,Válvula mariposa entrada turbina 2,Galería de aducción - Turbina 2,Válvula mariposa,https://drive.google.com/,Actuador neumático; revisar presión de aire mensualmente.

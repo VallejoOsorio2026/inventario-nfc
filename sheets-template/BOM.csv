@@ -1,0 +1,4 @@
+id_equipo,item,descripcion,cantidad,unidad,codigo_parte
+BOMBA-01,Sello mecánico,"Sello mecánico doble, carburo de silicio",1,pza,SM-2045
+BOMBA-01,Rodamiento 6205,Rodamiento rígido de bolas,2,pza,RB-6205
+VALV-14,Empaque de vástago,Empaque grafitado para vástago,1,pza,EV-114

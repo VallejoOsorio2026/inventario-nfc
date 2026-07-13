@@ -1,0 +1,3 @@
+id_equipo,fecha,tipo,descripcion,material_utilizado,tecnico
+BOMBA-01,2026-03-12,Mantenimiento preventivo,Cambio de sello mecánico,Sello mecánico,J. Ramírez
+BOMBA-01,2025-11-02,Reparación,Vibración anormal; se balanceó rotor,N/A,A. Gómez

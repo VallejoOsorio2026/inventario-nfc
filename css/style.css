@@ -1,0 +1,325 @@
+/* ==========================================================
+   INVENTARIO NFC — sistema de diseño
+   Paleta: grafito/concreto + amarillo de seguridad industrial
+   + teal "hidro" (por el contexto de planta/presa).
+   Tipografía: Oswald (condensada, tipo placa de equipo) para
+   títulos/IDs + Inter para texto y datos.
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg: #16181b;
+  --bg-elevated: #1f2225;
+  --bg-card: #24282c;
+  --border: #34393f;
+  --text: #edeeea;
+  --text-dim: #9aa1a6;
+  --accent: #f2a900;      /* amarillo seguridad */
+  --accent-ink: #1a1400;  /* texto sobre amarillo */
+  --hydro: #1b7a94;       /* teal, referencia al agua/hidroeléctrica */
+  --success: #4caf7d;
+  --danger: #d6564f;
+  --radius: 10px;
+  --tap-min: 56px;
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin:0; padding:0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body{
+  min-height: 100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+#app-shell{
+  max-width: 520px;
+  margin: 0 auto;
+  width:100%;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ---------- Barra de estado (online/offline) ---------- */
+.status-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  padding:8px 16px;
+  background: var(--bg);
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+}
+.status-dot{
+  width:8px; height:8px; border-radius:50%;
+  background: var(--success);
+  flex-shrink:0;
+}
+.status-bar.offline .status-dot{ background: var(--accent); }
+.status-bar.offline{ color: var(--accent); }
+.pending-badge{
+  margin-left:auto;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight:600;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:11px;
+}
+
+/* ---------- Placa de identificación del equipo ---------- */
+.nameplate{
+  margin:16px;
+  padding:18px 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  position:relative;
+}
+.nameplate::before, .nameplate::after{
+  content:"";
+  position:absolute;
+  width:6px; height:6px;
+  background: var(--text-dim);
+  opacity:.5;
+  border-radius:1px;
+  top:8px;
+}
+.nameplate::before{ left:8px; }
+.nameplate::after{ right:8px; }
+.nameplate .eyebrow{
+  font-family:'Oswald', sans-serif;
+  font-size:11px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin:0 0 4px;
+}
+.nameplate .equipo-id{
+  font-family:'Oswald', sans-serif;
+  font-weight:700;
+  font-size:28px;
+  letter-spacing: 1px;
+  margin:0;
+  line-height:1.1;
+}
+.nameplate .equipo-nombre{
+  font-size:15px;
+  color: var(--text-dim);
+  margin:4px 0 0;
+}
+.nameplate .equipo-ubicacion{
+  font-size:13px;
+  color: var(--hydro);
+  margin:8px 0 0;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+/* ---------- Contenido / navegación ---------- */
+main{ flex:1; padding: 0 16px 24px; }
+
+.screen-title{
+  font-family:'Oswald', sans-serif;
+  font-size:13px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color: var(--text-dim);
+  margin: 8px 0 12px;
+}
+
+.menu-list{
+  list-style:none;
+  margin:0; padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.menu-item{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height: var(--tap-min);
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration:none;
+  font-size:16px;
+  font-weight:500;
+  cursor:pointer;
+  transition: border-color .15s ease, transform .1s ease;
+}
+.menu-item:active{ transform: scale(0.98); }
+.menu-item:hover{ border-color: var(--accent); }
+.menu-item .menu-num{
+  font-family:'Oswald', sans-serif;
+  font-weight:700;
+  color: var(--accent);
+  font-size:18px;
+  width:22px;
+  flex-shrink:0;
+}
+.menu-item .menu-arrow{
+  margin-left:auto;
+  color: var(--text-dim);
+}
+.menu-item.variant-report{ border-left: 3px solid var(--danger); }
+.menu-item.variant-route{ border-left: 3px solid var(--hydro); }
+
+.back-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  min-height: var(--tap-min);
+  margin-top:16px;
+  background: transparent;
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-dim);
+  font-size:15px;
+  font-weight:500;
+  cursor:pointer;
+}
+.back-btn:active{ background: var(--bg-card); }
+
+/* ---------- Tarjetas de contenido (BOM, datasheet, historial) ---------- */
+.info-card{
+  background: var(--bg-card);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  padding:14px 16px;
+  margin-bottom:10px;
+}
+.info-card h4{
+  margin:0 0 6px;
+  font-size:15px;
+  font-family:'Oswald', sans-serif;
+  letter-spacing:.5px;
+}
+.info-card p{ margin:2px 0; font-size:14px; color: var(--text-dim); }
+.info-card .qty{
+  display:inline-block;
+  background: var(--bg-elevated);
+  color: var(--text);
+  border-radius:6px;
+  padding:2px 8px;
+  font-size:13px;
+  font-weight:600;
+  margin-top:6px;
+}
+
+a.link-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background: var(--hydro);
+  color:#fff;
+  padding:12px 16px;
+  border-radius: var(--radius);
+  text-decoration:none;
+  font-weight:600;
+  font-size:15px;
+  min-height: var(--tap-min);
+}
+
+.empty-state{
+  text-align:center;
+  color: var(--text-dim);
+  font-size:14px;
+  padding: 32px 16px;
+}
+
+/* ---------- Formularios ---------- */
+.form-field{ margin-bottom:14px; }
+.form-field label{
+  display:block;
+  font-size:13px;
+  color: var(--text-dim);
+  margin-bottom:6px;
+  font-weight:500;
+}
+.form-field input[type="text"],
+.form-field textarea,
+.form-field select{
+  width:100%;
+  background: var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:8px;
+  color: var(--text);
+  padding:12px;
+  font-size:15px;
+  font-family:'Inter', sans-serif;
+}
+.form-field textarea{ min-height:90px; resize:vertical; }
+
+.check-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background: var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px 14px;
+  margin-bottom:8px;
+}
+.check-row span{ font-size:14px; }
+.seg-toggle{ display:flex; border-radius:8px; overflow:hidden; border:1px solid var(--border); }
+.seg-toggle button{
+  border:none;
+  background: var(--bg-elevated);
+  color: var(--text-dim);
+  padding:8px 12px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+}
+.seg-toggle button.active{ background: var(--accent); color: var(--accent-ink); }
+
+.submit-btn{
+  width:100%;
+  min-height: var(--tap-min);
+  background: var(--accent);
+  color: var(--accent-ink);
+  border:none;
+  border-radius: var(--radius);
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:6px;
+}
+.submit-btn:active{ opacity:.85; }
+
+.toast{
+  position:fixed;
+  left:16px; right:16px; bottom:16px;
+  max-width:488px;
+  margin:0 auto;
+  background: var(--bg-elevated);
+  border:1px solid var(--accent);
+  color: var(--text);
+  padding:14px 16px;
+  border-radius: var(--radius);
+  font-size:14px;
+  text-align:center;
+  z-index:50;
+}
+.toast.success{ border-color: var(--success); }
+.toast.danger{ border-color: var(--danger); }
+
+::placeholder{ color:#6b7176; }

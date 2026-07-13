@@ -1,0 +1,10 @@
+{
+  "name": "Inventario NFC",
+  "short_name": "InvNFC",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#16181b",
+  "theme_color": "#16181b",
+  "description": "Consulta de equipos, repuestos y reportes de ruta vía tags NFC",
+  "icons": []
+}

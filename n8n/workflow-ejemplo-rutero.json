@@ -1,0 +1,81 @@
+{
+  "name": "Inventario NFC - Guardar Rutero (EJEMPLO)",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "rutero",
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "webhook-rutero-1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "PEGA_AQUI_EL_ID_DE_TU_GOOGLE_SHEET",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "RuteroRespuestas",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{$json.body.timestamp}}",
+            "id_equipo": "={{$json.body.id_equipo}}",
+            "tecnico": "={{$json.body.tecnico}}",
+            "estado_general": "={{$json.body.estado_general}}",
+            "ruido_anormal": "={{$json.body.ruido_anormal}}",
+            "fugas": "={{$json.body.fugas}}",
+            "vibracion_normal": "={{$json.body.vibracion_normal}}",
+            "observaciones": "={{$json.body.observaciones}}"
+          }
+        }
+      },
+      "id": "sheets-rutero-2",
+      "name": "Google Sheets - Append Rutero",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [520, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PEGA_AQUI_TU_CREDENCIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true } }}"
+      },
+      "id": "respond-rutero-3",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [780, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "Google Sheets - Append Rutero", "type": "main", "index": 0 }]]
+    },
+    "Google Sheets - Append Rutero": {
+      "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "meta": { "instanceId": "plantilla-inventario-nfc" }
+}
